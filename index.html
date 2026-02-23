@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="An accessible, interactive photo gallery showcasing nature photography with keyboard and mouse navigation support.">
+    <title>Accessible Interactive Photo Gallery</title>
+    <link rel="stylesheet" href="css/gallery.css">
+</head>
+
+<body onload="addTabIndex()">
+
+    <header>
+        <h1>Interactive Photo Gallery</h1>
+        <p>Hover over or focus on a thumbnail below to preview it.</p>
+    </header>
+
+    <main>
+        <!-- Main preview display area -->
+        <div id="image" role="region" aria-live="polite" aria-label="Image preview area">
+            Hover over an image below to display it here.
+        </div>
+
+        <!-- Thumbnail gallery -->
+        <div id="thumbnails" role="group" aria-label="Thumbnail images">
+            <img src="https://picsum.photos/seed/mountain/400/300"
+                alt="Snow-capped mountain landscape under a clear blue sky" onmouseover="upDate(this)"
+                onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+
+            <img src="https://picsum.photos/seed/ocean/400/300"
+                alt="Serene ocean sunset with orange and purple reflections" onmouseover="upDate(this)"
+                onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+
+            <img src="https://picsum.photos/seed/forest/400/300"
+                alt="Lush green forest with sunlight filtering through trees" onmouseover="upDate(this)"
+                onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+
+            <img src="https://picsum.photos/seed/flowers/400/300" alt="Vibrant field of colorful wildflowers in spring"
+                onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+
+            <img src="https://picsum.photos/seed/autumn/400/300" alt="Calm lake reflecting golden autumn foliage"
+                onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+
+            <img src="https://picsum.photos/seed/desert/400/300"
+                alt="Dramatic red sandstone desert formations at sunset" onmouseover="upDate(this)"
+                onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        </div>
+    </main>
+
+    <script src="js/gallery.js"></script>
+</body>
+
+</html>

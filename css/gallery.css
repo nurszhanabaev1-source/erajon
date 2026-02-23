@@ -1,0 +1,194 @@
+/* ===========================
+   CSS Variables & Reset
+   =========================== */
+:root {
+    --color-bg: #0f1117;
+    --color-surface: #1a1d28;
+    --color-surface-hover: #252836;
+    --color-accent: #6c63ff;
+    --color-accent-glow: rgba(108, 99, 255, 0.35);
+    --color-text: #e8e8ed;
+    --color-text-muted: #9a9ab0;
+    --color-border: rgba(255, 255, 255, 0.06);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
+    --transition-fast: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===========================
+   Body & Typography
+   =========================== */
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    line-height: 1.6;
+}
+
+/* ===========================
+   Header
+   =========================== */
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6c63ff, #b794f6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.02em;
+}
+
+header p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+}
+
+/* ===========================
+   Main
+   =========================== */
+main {
+    width: 100%;
+    max-width: 860px;
+}
+
+/* ===========================
+   Preview Area (#image)
+   =========================== */
+#image {
+    width: 100%;
+    min-height: 380px;
+    background-color: var(--color-surface);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    color: var(--color-text-muted);
+    font-size: 1.15rem;
+    font-weight: 500;
+    text-align: center;
+    transition:
+        background-image var(--transition-smooth),
+        color var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gradient overlay for text readability when image is displayed */
+#image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.65) 0%,
+        rgba(0, 0, 0, 0) 50%
+    );
+    pointer-events: none;
+    border-radius: var(--radius-lg);
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+}
+
+#image.active::after {
+    opacity: 1;
+}
+
+#image.active {
+    color: #ffffff;
+    font-size: 1.25rem;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* The text sits above the overlay */
+#image span,
+#image {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===========================
+   Thumbnail Grid
+   =========================== */
+#thumbnails {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+#thumbnails img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition:
+        transform var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+#thumbnails img:hover,
+#thumbnails img:focus {
+    transform: translateY(-4px) scale(1.04);
+    border-color: var(--color-accent);
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.4),
+        0 0 0 3px var(--color-accent-glow);
+    outline: none;
+}
+
+/* Visible focus indicator for keyboard users */
+#thumbnails img:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-color: var(--color-accent);
+}
+
+/* ===========================
+   Responsive
+   =========================== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    #image {
+        min-height: 240px;
+        font-size: 1rem;
+    }
+
+    #thumbnails {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.6rem;
+    }
+}
